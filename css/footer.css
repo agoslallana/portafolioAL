@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap');
+
+/* Footer elegante */
+
+:root {
+    --primary-white: #ffffff;
+    --secondary-white: #f8f9fa;
+    --light-gray: #e9ecef;
+    --medium-gray: #6c757d;
+    --dark-gray: #495057;
+    --primary-black: #212529;
+    --accent: #e07a5f; /* Color sólido del footer */
+    --accent-light: rgba(111, 66, 193, 0.1);
+    --shadow: rgba(0, 0, 0, 0.1);
+    --font-primary: 'Poppins', sans-serif;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+footer {
+    background: #e07a5f; /* Fondo sólido */
+    padding: 80px 0 0;
+    color: var(--primary-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-bg {
+    display: none; /* Eliminamos cualquier fondo extra */
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 60px;
+}
+
+.footer-col h3 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: var(--primary-white);
+    text-decoration: none; /* Sin subrayado */
+}
+
+.footer-col h3::after {
+    content: none; /* Sin línea debajo */
+}
+
+.footer-about p,
+.footer-links a,
+.footer-contact li,
+.footer-newsletter p {
+    color: var(--primary-white);
+    text-decoration: none; /* Sin subrayado */
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-white);
+    font-size: 1.2rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    background: var(--primary-white);
+    color: var(--accent);
+    transform: translateY(-5px);
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: var(--primary-white);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none; /* Sin subrayado */
+}
+
+.footer-links a i {
+    font-size: 0.8rem;
+}
+
+.footer-links a:hover {
+    transform: translateX(10px);
+}
+
+.footer-contact li {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-contact li i {
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+
+.newsletter-form {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.newsletter-input {
+    width: 100%;
+    padding: 15px 20px;
+    padding-right: 50px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--accent-light);
+    color: var(--primary-white);
+    font-family: var(--font-primary);
+}
+
+.newsletter-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.newsletter-btn {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    bottom: 5px;
+    width: 40px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--primary-white);
+    color: var(--accent);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.newsletter-btn:hover {
+    background: var(--primary-white);
+    color: var(--accent);
+}
+
+.footer-disclaimer {
+    font-size: 0.9rem;
+    color: var(--secondary-white);
+}
+
+.copyright {
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 80px;
+    border-top: none;
+    font-size: 0.9rem;
+    color: var(--secondary-white);
+}
+
+.copyright a {
+    color: var(--primary-white);
+    text-decoration: none; /* Sin subrayado */
+}
+
+/* Botón Whatsapp flotante */
+.whatsapp-btn {
+    position: fixed;       /* Siempre fijo en la pantalla */
+    bottom: 30px;          /* A 30px del borde inferior */
+    right: 30px;           /* A 30px del borde derecho */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-white);
+    font-size: 1.6rem;
+    box-shadow: 0 10px 25px var(--shadow);
+    z-index: 9999;          /* Más alto que cualquier otro elemento */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    text-decoration: none; /* <-- quita el subrayado */
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #25D366;
+    opacity: 0.3;
+    animation: pulse 2s infinite;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.3; }
+    70% { transform: scale(1.7); opacity: 0; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
